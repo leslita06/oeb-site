@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Les Résidences Salomon · immeuble en 3D · OEB</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style3d.css?v=6">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+  <div class="demo">Démonstration · statuts, surfaces et prix fictifs, non contractuels</div>
+  <header class="top">
+    <a href="https://leslita06.github.io/oeb-site/"><img src="img/logo.png" alt="OEB"></a>
+    <div class="t"><b>Les Résidences Salomon</b><small>Immeubles R+3 en 3D · Bingerville</small></div>
+    <a class="back" href="https://leslita06.github.io/oeb-site/programme-residences-salomon.html">Programme</a>
+  </header>
+  <main class="stage" id="stage">
+    <canvas id="c" aria-label="Immeuble des Résidences Salomon en 3D"></canvas>
+    <div class="hint" id="hint">Faites pivoter l'immeuble · touchez un étage</div>
+    <button class="fab l" id="b-all" aria-label="Revenir à l'immeuble entier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Immeuble entier</button>
+    <button class="fab" id="b-nuit" aria-label="Passer en vue de nuit"><svg id="i-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="t-nuit">Nuit</span></button>
+    <div class="load" id="load"><div><i></i>Préparation de l'immeuble…</div></div>
+  </main>
+  <aside class="panel">
+    <div class="desk">
+      <span class="tag">Immeubles R+3</span>
+      <h2>Choisissez <span>votre étage</span></h2>
+      <p>Deux immeubles de 32 appartements. Touchez un étage, puis un appartement pour voir son plan et sa disponibilité.</p>
+    </div>
+    <div class="seg bat" id="bat"><button data-b="A" class="on">Immeuble A</button><button data-b="B">Immeuble B</button></div>
+    <nav class="views fl" id="floors">
+      <button data-f="0">RDC</button><button data-f="1">1<sup>er</sup></button><button data-f="2">2<sup>e</sup></button><button data-f="3">3<sup>e</sup></button>
+    </nav>
+    <div class="legend">
+      <span class="lg"><i style="background:var(--ok)"></i>Disponible <b id="n-dispo"></b></span>
+      <span class="lg"><i style="background:var(--gold)"></i>Réservé <b id="n-reserve"></b></span>
+      <span class="lg"><i style="background:#A7A2AA"></i>Vendu <b id="n-vendu"></b></span>
+    </div>
+    <div class="empty" id="empty">Touchez un étage sur l'immeuble ou choisissez-le ci-dessus.</div>
+    <div class="lot" id="apt">
+      <div class="h"><b id="a-n">Appartement</b><span class="st" id="a-st"></span></div>
+      <dl>
+        <div><dt>Niveau</dt><dd id="a-lv"></dd></div>
+        <div><dt>Surface (démo)</dt><dd id="a-s"></dd></div>
+        <div><dt>Prix (démo)</dt><dd id="a-p"></dd></div>
+      </dl>
+      <div class="acts">
+        <button class="btn line" id="b-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h8V3M11 17h10"/></svg>Voir le plan</button>
+        <a class="btn gold" href="salomon.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Visite 3D</a>
+        <a class="btn red wide" href="https://leslita06.github.io/oeb-site/index.html#visio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Réserver une visio</a>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="sheet">
+    <button class="x" id="m-x" aria-label="Fermer">×</button>
+    <h3 id="m-t">Plan de l'appartement</h3>
+    <div class="sub" id="m-sub"></div>
+    <div class="plan" id="plan"></div>
+    <p class="note">Plan indicatif d'un appartement type (séjour, cuisine, 2 chambres dont 1 autonome avec sa salle d'eau, balcon). Les cotes réelles sont confirmées par OEB.</p>
+    <div class="acts">
+      <a class="btn gold" href="salomon.html">Visite 3D</a>
+      <a class="btn red" href="https://leslita06.github.io/oeb-site/index.html#visio">Réserver une visio</a>
+    </div>
+  </div>
+</div>
+<script type="module" src="immeuble.js?v=1"></script>
+</body>
+</html>
