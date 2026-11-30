@@ -246,3 +246,11 @@ label output{float:right;color:var(--ink);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 [hidden]{display:none!important}
+
+/* 3D intégrée */
+.slot3d.on{border-style:solid;background:#fff;box-shadow:var(--sh);transition:.25s;padding-right:58px;position:relative}
+.slot3d.on:hover{transform:translateY(-2px);border-color:var(--red)}
+.slot3d .s3-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.feat-im .slot3d.on{background:rgba(20,12,14,.78);box-shadow:none}
+.pc-3d{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(20,12,14,.78);color:#fff;font:600 12px/1 var(--f2);padding:7px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.pc-3d .ic{color:var(--gold)}
