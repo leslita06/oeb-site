@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .stage{position:relative;min-height:0;overflow:hidden;background:linear-gradient(#cfe3f1,#eef3f2)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(22,20,26,.72);color:#fff;font-size:12.5px;padding:7px 14px;border-radius:99px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
-.hint{max-width:calc(100% - 24px);text-align:center}
+.hint{max-width:calc(100% - 24px);text-align:center;white-space:normal;width:max-content;line-height:1.35}
 .hint.off{opacity:0}
 .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--sand);z-index:5;transition:opacity .5s}
 .load.off{opacity:0;pointer-events:none}
